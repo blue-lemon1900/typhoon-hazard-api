@@ -1,0 +1,180 @@
+# Typhoon Hazard API
+
+台风灾害风险评估后端服务，基于 Spring Boot 4.2.0 的 Gradle 多模块项目。
+
+## 技术栈
+
+| 组件 | 版本 |
+|---|---|
+| Java | 25 |
+| Gradle | 9.9.4 |
+| Spring Boot | 4.2.0 |
+| JUnit | 6.0.0 |
+
+---
+
+## 项目结构
+
+```
+typhoon-hazard-api/
+├── build-logic/          # 约定插件（composite build）
+│   └── src/main/kotlin/
+│       ├── java-library-conventions.gradle.kts         # 基础库约定
+│       ├── spring-boot-library-conventions.gradle.kts  # 增强库约定（@ConfigurationProperties）
+│       ├── spring-boot-app-conventions.gradle.kts      # Spring Boot 应用约定
+│       └── java-application-conventions.gradle.kts     # 普通 Java 应用约定
+├── commons/              # 公共库模块
+├── modules/              # 业务逻辑模块（预留）
+├── apps/                 # 服务入口模块
+├── gradle/
+│   ├── libs.versions.toml   # 统一版本目录
+│   └── wrapper/
+├── build.gradle.kts      # 根构建脚本（不放任何业务代码）
+└── settings.gradle.kts
+```
+
+---
+
+## 模块说明
+
+| Gradle 项目 | 源码目录 | 约定插件 | 职责 |
+|---|---|---|---|
+| `:hazard-api` | [apps/hazard-api](apps/hazard-api) | `spring-boot-app-conventions` | Spring Boot 服务入口、环境配置、可执行 JAR 打包 |
+| `:common-core` | [commons/common-core](commons/common-core) | `java-library-conventions` | 公共基础工具：常量、异常、校验、工具类、对象映射、IP 解析 |
+| `:common-json` | [commons/common-json](commons/common-json) | `java-library-conventions` | Jackson 配置、序列化与反序列化封装 |
+| `:common-web` | [commons/common-web](commons/common-web) | `spring-boot-library-conventions` | Web 过滤器、全局异常处理、响应封装、验证码 |
+| `:common-mybatis` | [commons/common-mybatis](commons/common-mybatis) | `java-library-conventions` | 多数据源、MyBatis-Plus 集成、分页、SQL 日志 |
+
+模块间依赖关系：
+
+```
+:hazard-api
+    └── :common-core
+
+:common-json
+    └── :common-core
+
+:common-web
+    └── :common-json
+
+:common-mybatis
+    ├── :common-core  (api)
+    └── :common-json  (implementation)
+```
+
+---
+
+## 本地开发
+
+### 前置要求
+
+安装 **JDK 25**。项目通过 `gradle.properties` 中的 `org.gradle.java.installations.paths` 指定安装路径（Homebrew 路径已预配置），Gradle Wrapper 会自动下载 Gradle 9.9.4 并校验 SHA-256。
+
+```bash
+# 确认 Gradle 识别到 JDK 25
+./gradlew -q javaToolchains
+
+# 查看所有模块
+./gradlew projects
+```
+
+### 常用命令
+
+```bash
+# 构建全部模块
+./gradlew build
+
+# 运行测试
+./gradlew test
+
+# 启动 API 服务（dev 配置，端口 8080）
+./gradlew :hazard-api:bootRun
+
+# 打包可执行 JAR → apps/hazard-api/build/libs/
+./gradlew :hazard-api:bootJar
+
+# 清理构建产物
+./gradlew clean
+
+# 查看某模块的依赖树
+./gradlew :common-mybatis:dependencies --configuration compileClasspath
+```
+
+环境配置文件位于 `apps/hazard-api/src/main/resources/`：
+
+| 文件 | 说明 |
+|---|---|
+| `application.yml` | 基础配置，默认激活 `dev` profile |
+| `application-dev.yml` | 本地开发配置 |
+| `application-prod.yml` | 生产环境配置 |
+
+---
+
+## 添加新模块
+
+**1. 创建模块目录和构建文件**
+
+```bash
+mkdir -p modules/example/src/main/java
+touch modules/example/build.gradle.kts
+```
+
+**2. 在 `settings.gradle.kts` 中注册**（平级命名 + 目录映射）
+
+```kotlin
+include(":example")
+project(":example").projectDir = file("modules/example")
+```
+
+**3. 选择约定插件**
+
+```kotlin
+// 普通库模块
+plugins { id("java-library-conventions") }
+
+// 需要 @ConfigurationProperties 的库模块
+plugins { id("spring-boot-library-conventions") }
+
+// Spring Boot 可执行应用
+plugins { id("spring-boot-app-conventions") }
+```
+
+**4. 声明依赖**
+
+```kotlin
+dependencies {
+    // 对下游调用方公开的依赖用 api，仅内部使用的用 implementation
+    api(project(":common-core"))
+    implementation(libs.xxx)
+}
+```
+
+---
+
+## 构建约定
+
+### 版本管理
+
+所有外部依赖版本集中在 `gradle/libs.versions.toml`。由 Spring Boot BOM（`spring-boot-dependencies`）管理的依赖（如 lombok、commons-lang3、Jackson 等）**不写版本号**，BOM 自动对齐。
+
+### 约定插件层级
+
+```
+java-library-conventions
+        ▲
+        └── spring-boot-library-conventions（增加 configuration-processor）
+```
+
+- lombok 已在 `java-library-conventions` 中统一引入，各模块**不要**单独声明。
+- `annotationProcessor` 是独立的 Gradle 配置，不继承 `implementation(platform(...))` 的 BOM 版本约束，convention plugin 中已单独处理，各模块无需重复声明 `annotationProcessor(platform(...))`。
+- `spring-boot-configuration-processor` 由 `spring-boot-library-conventions` 统一管理，需要时切换插件即可，不要在模块中单独添加。
+
+### 构建优化
+
+`gradle.properties` 中已启用：
+
+```properties
+org.gradle.caching=true              # 构建缓存
+org.gradle.configuration-cache=true  # 配置缓存
+org.gradle.parallel=true             # 并行构建
+```

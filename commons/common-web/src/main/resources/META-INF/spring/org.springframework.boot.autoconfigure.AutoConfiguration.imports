@@ -1,0 +1,4 @@
+org.lemon.common.web.config.CaptchaConfig
+org.lemon.common.web.config.FilterConfig
+org.lemon.common.web.config.I18nConfig
+org.lemon.common.web.config.ResourcesConfig
