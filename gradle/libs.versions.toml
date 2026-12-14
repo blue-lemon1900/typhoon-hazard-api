@@ -1,53 +1,55 @@
 [versions]
 junit = "6.0.0"
 spring-boot = "4.2.0"
-
 hutool = "5.8.44"
 mapstruct-plus = "1.5.0"
 ip2region = "3.3.4"
-
 dynamic-datasource = "4.6.0"
 mybatis-plus = "3.5.19"
 mybatis-plus-join = "1.5.10"
 
 [libraries]
-jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations" }
-# BOM（约定插件中通过 platform() 引入，统一对齐版本）
+# BOM，约定插件通过 platform() 引入
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
-junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
-junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
-spring-boot-bom = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "spring-boot" }
 
-# Gradle 插件依赖（build-logic 自身使用）
-spring-boot-gradle-plugin = { group = "org.springframework.boot", name = "spring-boot-gradle-plugin", version.ref = "spring-boot" }
+# 构建逻辑的编译依赖，供预编译约定插件应用 Spring Boot 插件
+# 此处使用 Maven 构件坐标，build-logic 通过 implementation 引入
+spring-boot-gradle-plugin = { module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot" }
 
+# Spring Framework 与 Spring Boot，版本由 Spring Boot BOM 管理
 spring-context-support = { module = "org.springframework:spring-context-support" }
 spring-web = { module = "org.springframework:spring-web" }
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter" }
 spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
 spring-boot-starter-aspectj = { module = "org.springframework.boot:spring-boot-starter-aspectj" }
 spring-boot-starter-jackson = { module = "org.springframework.boot:spring-boot-starter-jackson" }
 spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web" }
 spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-actuator = { module = "org.springframework.boot:spring-boot-actuator" }
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+spring-boot-properties-migrator = { module = "org.springframework.boot:spring-boot-properties-migrator" }
+
+# 基础工具与注解处理，未指定版本的依赖由 Spring Boot BOM 管理
 commons-lang3 = { module = "org.apache.commons:commons-lang3" }
 jakarta-servlet-api = { module = "jakarta.servlet:jakarta.servlet-api" }
+lombok = { module = "org.projectlombok:lombok" }
 hutool-core = { module = "cn.hutool:hutool-core", version.ref = "hutool" }
 hutool-http = { module = "cn.hutool:hutool-http", version.ref = "hutool" }
 hutool-extra = { module = "cn.hutool:hutool-extra", version.ref = "hutool" }
 hutool-captcha = { module = "cn.hutool:hutool-captcha", version.ref = "hutool" }
 hutool-crypto = { module = "cn.hutool:hutool-crypto", version.ref = "hutool" }
-lombok = { module = "org.projectlombok:lombok" }
-spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
-spring-boot-properties-migrator = { module = "org.springframework.boot:spring-boot-properties-migrator" }
 mapstruct-plus-spring-boot-starter = { module = "io.github.linpeilie:mapstruct-plus-spring-boot-starter", version.ref = "mapstruct-plus" }
 ip2region = { module = "org.lionsoul:ip2region", version.ref = "ip2region" }
 
+# 数据访问，PostgreSQL JDBC 驱动版本由 Spring Boot BOM 管理
 dynamic-datasource-boot4 = { module = "com.baomidou:dynamic-datasource-spring-boot4-starter", version.ref = "dynamic-datasource" }
-spring-boot-actuator = { module = "org.springframework.boot:spring-boot-actuator" }
 mybatis-plus-boot4 = { module = "com.baomidou:mybatis-plus-spring-boot4-starter", version.ref = "mybatis-plus" }
 mybatis-plus-jsqlparser = { module = "com.baomidou:mybatis-plus-jsqlparser", version.ref = "mybatis-plus" }
 mybatis-plus-join-starter = { module = "com.github.yulichang:mybatis-plus-join-boot-starter", version.ref = "mybatis-plus-join" }
+postgresql = { module = "org.postgresql:postgresql" }
 
-[bundles]
-junit = ["junit-jupiter", "junit-platform-launcher"]
-
-[plugins]
+# 测试，JUnit 版本由 JUnit BOM 管理，Spring Boot 测试启动器由 Spring Boot BOM 管理
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }

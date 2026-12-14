@@ -4,9 +4,17 @@ plugins {
     `kotlin-dsl`
 }
 
-repositories {
-    gradlePluginPortal()
-    mavenCentral()
+// build-logic 是独立构建，不继承主构建的 JDK 安装路径配置。
+// 使用运行 Gradle 的 JDK 编译，统一生成 Java 25 兼容字节码。
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25)
+    }
 }
 
 // 通过 VersionCatalogsExtension 访问根项目的版本目录

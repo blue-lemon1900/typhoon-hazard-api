@@ -43,14 +43,16 @@ dependencies {
     annotationProcessor(platform(libs.findLibrary("spring-boot-bom").get()))
 
     // Spring Boot 核心启动器
-    implementation("org.springframework.boot:spring-boot-starter")
+    implementation(libs.findLibrary("spring-boot-starter").get())
 
     // Lombok — 应用模块同样使用，统一在此声明
     compileOnly(libs.findLibrary("lombok").get())
     annotationProcessor(libs.findLibrary("lombok").get())
+    // Spring Boot 要求 Lombok 处理器先于配置元数据处理器执行。
+    annotationProcessor(libs.findLibrary("spring-boot-configuration-processor").get())
 
     // 测试依赖
     testImplementation(platform(libs.findLibrary("spring-boot-bom").get()))
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation(libs.findLibrary("spring-boot-starter-test").get())
     testRuntimeOnly(libs.findLibrary("junit-platform-launcher").get())
 }

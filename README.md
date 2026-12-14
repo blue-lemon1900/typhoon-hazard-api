@@ -21,15 +21,13 @@ typhoon-hazard-api/
 │   └── src/main/kotlin/
 │       ├── java-library-conventions.gradle.kts         # 基础库约定
 │       ├── spring-boot-library-conventions.gradle.kts  # 增强库约定（@ConfigurationProperties）
-│       ├── spring-boot-app-conventions.gradle.kts      # Spring Boot 应用约定
-│       └── java-application-conventions.gradle.kts     # 普通 Java 应用约定
+│       └── spring-boot-app-conventions.gradle.kts      # Spring Boot 应用约定
 ├── commons/              # 公共库模块
-├── modules/              # 业务逻辑模块（预留）
+├── modules/              # 业务逻辑模块
 ├── apps/                 # 服务入口模块
 ├── gradle/
 │   ├── libs.versions.toml   # 统一版本目录
 │   └── wrapper/
-├── build.gradle.kts      # 根构建脚本（不放任何业务代码）
 └── settings.gradle.kts
 ```
 
@@ -43,13 +41,20 @@ typhoon-hazard-api/
 | `:common-core` | [commons/common-core](commons/common-core) | `java-library-conventions` | 公共基础工具：常量、异常、校验、工具类、对象映射、IP 解析 |
 | `:common-json` | [commons/common-json](commons/common-json) | `java-library-conventions` | Jackson 配置、序列化与反序列化封装 |
 | `:common-web` | [commons/common-web](commons/common-web) | `spring-boot-library-conventions` | Web 过滤器、全局异常处理、响应封装、验证码 |
-| `:common-mybatis` | [commons/common-mybatis](commons/common-mybatis) | `java-library-conventions` | 多数据源、MyBatis-Plus 集成、分页、SQL 日志 |
+| `:common-mybatis` | [commons/common-mybatis](commons/common-mybatis) | `spring-boot-library-conventions` | 多数据源、MyBatis-Plus 集成、分页、SQL 日志与配置元数据 |
+| `:module-example` | [modules/module-example](modules/module-example) | `java-library-conventions` | 台风数据实体、Mapper 与手写 SQL XML |
 
 模块间依赖关系：
 
 ```
 :hazard-api
-    └── :common-core
+    └── :module-example (implementation)
+
+:module-example
+    ├── :common-core (implementation)
+    ├── :common-json (implementation)
+    ├── :common-mybatis (implementation)
+    └── :common-web (implementation)
 
 :common-json
     └── :common-core
@@ -165,9 +170,13 @@ java-library-conventions
         └── spring-boot-library-conventions（增加 configuration-processor）
 ```
 
-- lombok 已在 `java-library-conventions` 中统一引入，各模块**不要**单独声明。
+- `java-library-conventions` 供公共库和业务库使用。`spring-boot-library-conventions` 在此基础上增加配置元数据处理器，适用于包含 `@ConfigurationProperties` 的库。
+- `spring-boot-app-conventions` 供 `:hazard-api` 使用，负责 Spring Boot 可执行打包，并配置基础依赖、Lombok、测试和配置元数据处理器。
+- 已移除当前模块及其他插件均未引用的 `java-common-conventions`、`java-application-conventions`。
+- Lombok 已在库和应用约定插件中统一引入，各模块无需单独声明。
 - `annotationProcessor` 是独立的 Gradle 配置，不继承 `implementation(platform(...))` 的 BOM 版本约束，convention plugin 中已单独处理，各模块无需重复声明 `annotationProcessor(platform(...))`。
-- `spring-boot-configuration-processor` 由 `spring-boot-library-conventions` 统一管理，需要时切换插件即可，不要在模块中单独添加。
+- `spring-boot-configuration-processor` 由增强库和应用约定插件统一管理，无需在模块中重复添加。
+- 业务模块使用 Java 25 工具链。`build-logic` 使用运行 Gradle 的 JDK 编译，并固定 Java / Kotlin 字节码目标为 25，因此启动 Gradle 的 JDK 需要为 25 或更高版本。
 
 ### 构建优化
 

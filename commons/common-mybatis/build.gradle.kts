@@ -1,5 +1,5 @@
 plugins {
-    id("java-library-conventions")
+    id("spring-boot-library-conventions")
 }
 
 dependencies {

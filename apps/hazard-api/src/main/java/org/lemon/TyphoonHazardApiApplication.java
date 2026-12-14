@@ -1,4 +1,4 @@
-package org.lemon.typhoon;
+package org.lemon;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
