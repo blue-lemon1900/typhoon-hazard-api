@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.lemon.model.example.mapper.TyphoonObservationMapper">
+
+    <resultMap id="BaseResultMap" type="org.lemon.model.example.domain.TyphoonObservation" autoMapping="false">
+        <id column="id" property="id" javaType="java.lang.String"/>
+        <result column="typhoon_id" property="typhoonId" javaType="java.lang.String"/>
+        <result column="nmc_point_id" property="nmcPointId" javaType="java.lang.Long"/>
+        <result column="observed_at" property="observedAt" javaType="java.time.OffsetDateTime"/>
+        <result column="longitude" property="longitude" javaType="java.math.BigDecimal"/>
+        <result column="latitude" property="latitude" javaType="java.math.BigDecimal"/>
+        <result column="intensity" property="intensity" javaType="java.lang.String"/>
+        <result column="pressure_hpa" property="pressureHpa" javaType="java.math.BigDecimal"/>
+        <result column="wind_speed_ms" property="windSpeedMs" javaType="java.math.BigDecimal"/>
+        <result column="move_direction" property="moveDirection" javaType="java.lang.String"/>
+        <result column="move_speed_kmh" property="moveSpeedKmh" javaType="java.math.BigDecimal"/>
+        <result column="wind_radii" property="windRadii" javaType="java.lang.String" jdbcType="OTHER" typeHandler="org.lemon.model.example.handler.JsonbStringTypeHandler"/>
+        <result column="geom" property="geom" javaType="java.lang.String" jdbcType="OTHER" typeHandler="org.apache.ibatis.type.StringTypeHandler"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, typhoon_id, nmc_point_id, observed_at, longitude,
+        latitude, intensity, pressure_hpa, wind_speed_ms, move_direction,
+        move_speed_kmh, wind_radii, geom
+    </sql>
+
+    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
+    <!-- 手写 INSERT / UPDATE 时也需要排除数据库生成列 geom（若该表存在此列）。 -->
+
+</mapper>

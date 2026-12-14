@@ -23,11 +23,9 @@ project(":common-web").projectDir = file("commons/common-web")
 include(":common-mybatis")
 project(":common-mybatis").projectDir = file("commons/common-mybatis")
 
-
-
 // Business modules (业务模块)
-// include(":module-example")
-// project(":module-example").projectDir = file("modules/module-example")
+ include(":module-example")
+ project(":module-example").projectDir = file("modules/module-example")
 
 // Application modules (应用入口模块)
 include(":hazard-api")

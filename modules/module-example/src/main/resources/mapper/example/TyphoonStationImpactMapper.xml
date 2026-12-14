@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.lemon.model.example.mapper.TyphoonStationImpactMapper">
+
+    <resultMap id="BaseResultMap" type="org.lemon.model.example.domain.TyphoonStationImpact" autoMapping="false">
+        <id column="id" property="id" javaType="java.lang.String"/>
+        <result column="typhoon_id" property="typhoonId" javaType="java.lang.String"/>
+        <result column="station_id" property="stationId" javaType="java.lang.String"/>
+        <result column="min_distance_km" property="minDistanceKm" javaType="java.math.BigDecimal"/>
+        <result column="closest_at" property="closestAt" javaType="java.time.OffsetDateTime"/>
+        <result column="closest_longitude" property="closestLongitude" javaType="java.math.BigDecimal"/>
+        <result column="closest_latitude" property="closestLatitude" javaType="java.math.BigDecimal"/>
+        <result column="closest_intensity" property="closestIntensity" javaType="java.lang.String"/>
+        <result column="closest_pressure_hpa" property="closestPressureHpa" javaType="java.math.BigDecimal"/>
+        <result column="closest_wind_speed_ms" property="closestWindSpeedMs" javaType="java.math.BigDecimal"/>
+        <result column="closest_move_speed_kmh" property="closestMoveSpeedKmh" javaType="java.math.BigDecimal"/>
+        <result column="max_wind_level" property="maxWindLevel" javaType="java.lang.Short"/>
+        <result column="wind_7_duration_h" property="wind7DurationH" javaType="java.math.BigDecimal"/>
+        <result column="wind_10_duration_h" property="wind10DurationH" javaType="java.math.BigDecimal"/>
+        <result column="wind_12_duration_h" property="wind12DurationH" javaType="java.math.BigDecimal"/>
+        <result column="wind_7_first_at" property="wind7FirstAt" javaType="java.time.OffsetDateTime"/>
+        <result column="wind_7_last_at" property="wind7LastAt" javaType="java.time.OffsetDateTime"/>
+        <result column="wind_10_first_at" property="wind10FirstAt" javaType="java.time.OffsetDateTime"/>
+        <result column="wind_10_last_at" property="wind10LastAt" javaType="java.time.OffsetDateTime"/>
+        <result column="wind_12_first_at" property="wind12FirstAt" javaType="java.time.OffsetDateTime"/>
+        <result column="wind_12_last_at" property="wind12LastAt" javaType="java.time.OffsetDateTime"/>
+        <result column="estimated_max_wind_speed_ms" property="estimatedMaxWindSpeedMs" javaType="java.math.BigDecimal"/>
+        <result column="estimated_max_wind_at" property="estimatedMaxWindAt" javaType="java.time.OffsetDateTime"/>
+        <result column="estimated_min_pressure_hpa" property="estimatedMinPressureHpa" javaType="java.math.BigDecimal"/>
+        <result column="estimated_min_pressure_at" property="estimatedMinPressureAt" javaType="java.time.OffsetDateTime"/>
+        <result column="hazard_index" property="hazardIndex" javaType="java.math.BigDecimal"/>
+        <result column="hazard_level" property="hazardLevel" javaType="java.lang.Short"/>
+        <result column="observation_count" property="observationCount" javaType="java.lang.Integer"/>
+        <result column="wind_radius_point_count" property="windRadiusPointCount" javaType="java.lang.Integer"/>
+        <result column="calculation_version" property="calculationVersion" javaType="java.lang.String"/>
+        <result column="calculated_at" property="calculatedAt" javaType="java.time.OffsetDateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, typhoon_id, station_id, min_distance_km, closest_at,
+        closest_longitude, closest_latitude, closest_intensity, closest_pressure_hpa, closest_wind_speed_ms,
+        closest_move_speed_kmh, max_wind_level, wind_7_duration_h, wind_10_duration_h, wind_12_duration_h,
+        wind_7_first_at, wind_7_last_at, wind_10_first_at, wind_10_last_at, wind_12_first_at,
+        wind_12_last_at, estimated_max_wind_speed_ms, estimated_max_wind_at, estimated_min_pressure_hpa, estimated_min_pressure_at,
+        hazard_index, hazard_level, observation_count, wind_radius_point_count, calculation_version,
+        calculated_at
+    </sql>
+
+    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
+
+</mapper>

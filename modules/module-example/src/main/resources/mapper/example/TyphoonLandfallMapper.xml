@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.lemon.model.example.mapper.TyphoonLandfallMapper">
+
+    <resultMap id="BaseResultMap" type="org.lemon.model.example.domain.TyphoonLandfall" autoMapping="false">
+        <id column="id" property="id" javaType="java.lang.String"/>
+        <result column="typhoon_id" property="typhoonId" javaType="java.lang.String"/>
+        <result column="landfall_order" property="landfallOrder" javaType="java.lang.Short"/>
+        <result column="landfall_at" property="landfallAt" javaType="java.time.OffsetDateTime"/>
+        <result column="longitude" property="longitude" javaType="java.math.BigDecimal"/>
+        <result column="latitude" property="latitude" javaType="java.math.BigDecimal"/>
+        <result column="province" property="province" javaType="java.lang.String"/>
+        <result column="city" property="city" javaType="java.lang.String"/>
+        <result column="county" property="county" javaType="java.lang.String"/>
+        <result column="location_name" property="locationName" javaType="java.lang.String"/>
+        <result column="intensity" property="intensity" javaType="java.lang.String"/>
+        <result column="pressure_hpa" property="pressureHpa" javaType="java.math.BigDecimal"/>
+        <result column="wind_speed_ms" property="windSpeedMs" javaType="java.math.BigDecimal"/>
+        <result column="source_name" property="sourceName" javaType="java.lang.String"/>
+        <result column="source_description" property="sourceDescription" javaType="java.lang.String"/>
+        <result column="geom" property="geom" javaType="java.lang.String" jdbcType="OTHER" typeHandler="org.apache.ibatis.type.StringTypeHandler"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, typhoon_id, landfall_order, landfall_at, longitude,
+        latitude, province, city, county, location_name,
+        intensity, pressure_hpa, wind_speed_ms, source_name, source_description,
+        geom
+    </sql>
+
+    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
+    <!-- 手写 INSERT / UPDATE 时也需要排除数据库生成列 geom（若该表存在此列）。 -->
+
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.lemon.model.example.mapper.TyphoonWindRadiusMapper">
+
+    <resultMap id="BaseResultMap" type="org.lemon.model.example.domain.TyphoonWindRadius" autoMapping="false">
+        <id column="id" property="id" javaType="java.lang.String"/>
+        <result column="typhoon_id" property="typhoonId" javaType="java.lang.String"/>
+        <result column="observation_id" property="observationId" javaType="java.lang.String"/>
+        <result column="wind_code" property="windCode" javaType="java.lang.String"/>
+        <result column="wind_level" property="windLevel" javaType="java.lang.Short"/>
+        <result column="radius_ne_km" property="radiusNeKm" javaType="java.lang.Short"/>
+        <result column="radius_se_km" property="radiusSeKm" javaType="java.lang.Short"/>
+        <result column="radius_sw_km" property="radiusSwKm" javaType="java.lang.Short"/>
+        <result column="radius_nw_km" property="radiusNwKm" javaType="java.lang.Short"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, typhoon_id, observation_id, wind_code, wind_level,
+        radius_ne_km, radius_se_km, radius_sw_km, radius_nw_km
+    </sql>
+
+    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
+
+</mapper>

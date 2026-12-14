@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.lemon.model.example.mapper.TyphoonForecastMapper">
+
+    <resultMap id="BaseResultMap" type="org.lemon.model.example.domain.TyphoonForecast" autoMapping="false">
+        <id column="id" property="id" javaType="java.lang.String"/>
+        <result column="typhoon_id" property="typhoonId" javaType="java.lang.String"/>
+        <result column="observation_id" property="observationId" javaType="java.lang.String"/>
+        <result column="agency" property="agency" javaType="java.lang.String"/>
+        <result column="base_time" property="baseTime" javaType="java.time.OffsetDateTime"/>
+        <result column="lead_hours" property="leadHours" javaType="java.lang.Short"/>
+        <result column="valid_time" property="validTime" javaType="java.time.OffsetDateTime"/>
+        <result column="longitude" property="longitude" javaType="java.math.BigDecimal"/>
+        <result column="latitude" property="latitude" javaType="java.math.BigDecimal"/>
+        <result column="intensity" property="intensity" javaType="java.lang.String"/>
+        <result column="pressure_hpa" property="pressureHpa" javaType="java.math.BigDecimal"/>
+        <result column="wind_speed_ms" property="windSpeedMs" javaType="java.math.BigDecimal"/>
+        <result column="geom" property="geom" javaType="java.lang.String" jdbcType="OTHER" typeHandler="org.apache.ibatis.type.StringTypeHandler"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, typhoon_id, observation_id, agency, base_time,
+        lead_hours, valid_time, longitude, latitude, intensity,
+        pressure_hpa, wind_speed_ms, geom
+    </sql>
+
+    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
+    <!-- 手写 INSERT / UPDATE 时也需要排除数据库生成列 geom（若该表存在此列）。 -->
+
+</mapper>
