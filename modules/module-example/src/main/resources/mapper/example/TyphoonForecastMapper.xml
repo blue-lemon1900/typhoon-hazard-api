@@ -25,7 +25,13 @@
         pressure_hpa, wind_speed_ms, geom
     </sql>
 
-    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
-    <!-- 手写 INSERT / UPDATE 时也需要排除数据库生成列 geom（若该表存在此列）。 -->
+    <select id="selectForecastsByObservationId" resultType="org.lemon.model.example.domain.vo.TyphoonForecastVo">
+        SELECT f.id, f.typhoon_id, f.observation_id, f.agency, f.base_time, f.lead_hours, f.valid_time,
+               f.longitude, f.latitude, f.intensity, f.pressure_hpa, f.wind_speed_ms
+        FROM typhoon.typhoon_observation o
+        JOIN typhoon.typhoon_forecast f ON f.typhoon_id = o.typhoon_id AND f.observation_id = o.id
+        WHERE o.id = #{observationId}
+        ORDER BY f.agency, f.base_time, f.lead_hours, f.id
+    </select>
 
 </mapper>

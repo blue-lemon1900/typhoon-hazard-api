@@ -7,6 +7,7 @@ ip2region = "3.3.4"
 dynamic-datasource = "4.6.0"
 mybatis-plus = "3.5.19"
 mybatis-plus-join = "1.5.10"
+geotools = "35.2"
 
 [libraries]
 # BOM，约定插件通过 platform() 引入
@@ -49,7 +50,12 @@ mybatis-plus-jsqlparser = { module = "com.baomidou:mybatis-plus-jsqlparser", ver
 mybatis-plus-join-starter = { module = "com.github.yulichang:mybatis-plus-join-boot-starter", version.ref = "mybatis-plus-join" }
 postgresql = { module = "org.postgresql:postgresql" }
 
+# 地理空间数据
+geotools-geojson-core = { module = "org.geotools:gt-geojson-core", version.ref = "geotools" }
+jackson-databind = { module = "tools.jackson.core:jackson-databind" }
+
 # 测试，JUnit 版本由 JUnit BOM 管理，Spring Boot 测试启动器由 Spring Boot BOM 管理
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+h2 = { module = "com.h2database:h2" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }

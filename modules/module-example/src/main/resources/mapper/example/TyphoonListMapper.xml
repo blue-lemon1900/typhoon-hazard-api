@@ -21,6 +21,26 @@
         source_code, secondary_code, auxiliary_no, name_meaning, status
     </sql>
 
-    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
+    <select id="selectPageTyphoonList" resultType="org.lemon.model.example.domain.vo.TyphoonListVo">
+        SELECT t.id, t.list_year, t.nmc_id, t.name_en, t.name_zh, t.source_code,
+               t.secondary_code, t.auxiliary_no, t.name_meaning, t.status,
+               (l.typhoon_id IS NOT NULL) AS landed,
+               COALESCE(l.landfall_count, 0) AS landfall_count, l.first_landfall_at
+        FROM typhoon.typhoon_list t
+        LEFT JOIN (
+            SELECT typhoon_id, COUNT(*) AS landfall_count, MIN(landfall_at) AS first_landfall_at
+            FROM typhoon.typhoon_landfall
+            GROUP BY typhoon_id
+        ) l ON l.typhoon_id = t.id
+        <where>
+            <if test="bo.year != null">
+                AND t.list_year = #{bo.year}
+            </if>
+            <if test="bo.landed != null">
+                AND (l.typhoon_id IS NOT NULL) = #{bo.landed}
+            </if>
+        </where>
+        ORDER BY t.list_year DESC, t.nmc_id DESC, t.id
+    </select>
 
 </mapper>

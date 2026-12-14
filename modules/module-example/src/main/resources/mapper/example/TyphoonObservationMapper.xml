@@ -25,7 +25,29 @@
         move_speed_kmh, wind_radii, geom
     </sql>
 
-    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
-    <!-- 手写 INSERT / UPDATE 时也需要排除数据库生成列 geom（若该表存在此列）。 -->
+    <resultMap id="ObservationVoMap" type="org.lemon.model.example.domain.vo.TyphoonObservationVo" autoMapping="true">
+        <id column="id" property="id"/>
+        <collection property="windRadii" ofType="org.lemon.model.example.domain.vo.TyphoonWindRadiusVo"
+                    notNullColumn="radius_id" autoMapping="false">
+            <id column="radius_id" property="id"/>
+            <result column="wind_code" property="windCode"/>
+            <result column="wind_level" property="windLevel"/>
+            <result column="radius_ne_km" property="radiusNeKm"/>
+            <result column="radius_se_km" property="radiusSeKm"/>
+            <result column="radius_sw_km" property="radiusSwKm"/>
+            <result column="radius_nw_km" property="radiusNwKm"/>
+        </collection>
+    </resultMap>
+
+    <select id="selectObservationsByTyphoonId" resultMap="ObservationVoMap" resultOrdered="true">
+        SELECT o.id, o.typhoon_id, o.nmc_point_id, o.observed_at, o.longitude, o.latitude,
+               o.intensity, o.pressure_hpa, o.wind_speed_ms, o.move_direction, o.move_speed_kmh,
+               r.id AS radius_id, r.wind_code, r.wind_level,
+               r.radius_ne_km, r.radius_se_km, r.radius_sw_km, r.radius_nw_km
+        FROM typhoon.typhoon_observation o
+        LEFT JOIN typhoon.typhoon_wind_radius r ON r.typhoon_id = o.typhoon_id AND r.observation_id = o.id
+        WHERE o.typhoon_id = #{typhoonId}
+        ORDER BY o.observed_at, o.id, r.wind_level NULLS LAST, r.wind_code, r.id
+    </select>
 
 </mapper>

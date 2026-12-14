@@ -47,6 +47,29 @@
         calculated_at
     </sql>
 
-    <!-- 自定义查询使用 BaseResultMap，可通过 include 引用 Base_Column_List。 -->
+    <select id="selectStationImpactMap" resultType="org.lemon.model.example.domain.vo.TyphoonStationMapVo">
+        SELECT i.station_id, s.station_code, s.station_name, s.longitude, s.latitude,
+               i.hazard_index, i.hazard_level, i.max_wind_level, i.min_distance_km
+        FROM typhoon.typhoon_station_impact i
+        JOIN (
+            SELECT id, station_code, station_name, latitude,
+                   CASE WHEN longitude > 180 THEN longitude - 360 ELSE longitude END AS longitude
+            FROM typhoon.station
+            WHERE longitude IS NOT NULL AND latitude IS NOT NULL
+        ) s ON s.id = i.station_id
+        WHERE i.typhoon_id = #{typhoonId}
+        <if test="bbox != null">
+            AND s.latitude BETWEEN #{bbox.south} AND #{bbox.north}
+            <choose>
+                <when test="bbox.crossingAntimeridian">
+                    AND (s.longitude >= #{bbox.west} OR s.longitude &lt;= #{bbox.east})
+                </when>
+                <otherwise>
+                    AND s.longitude BETWEEN #{bbox.west} AND #{bbox.east}
+                </otherwise>
+            </choose>
+        </if>
+        ORDER BY i.station_id
+    </select>
 
 </mapper>

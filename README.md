@@ -9,6 +9,7 @@
 | Java | 25 |
 | Gradle | 9.9.4 |
 | Spring Boot | 4.2.0 |
+| GeoTools | 35.2 |
 | JUnit | 6.0.0 |
 
 ---
@@ -39,10 +40,11 @@ typhoon-hazard-api/
 |---|---|---|---|
 | `:hazard-api` | [apps/hazard-api](apps/hazard-api) | `spring-boot-app-conventions` | Spring Boot 服务入口、环境配置、可执行 JAR 打包 |
 | `:common-core` | [commons/common-core](commons/common-core) | `java-library-conventions` | 公共基础工具：常量、异常、校验、工具类、对象映射、IP 解析 |
+| `:common-gis` | [commons/common-gis](commons/common-gis) | `java-library-conventions` | 使用 GeoTools 编码 GeoJSON 点集、处理 WGS84 经纬度和地图视窗 |
 | `:common-json` | [commons/common-json](commons/common-json) | `java-library-conventions` | Jackson 配置、序列化与反序列化封装 |
 | `:common-web` | [commons/common-web](commons/common-web) | `spring-boot-library-conventions` | Web 过滤器、全局异常处理、响应封装、验证码 |
 | `:common-mybatis` | [commons/common-mybatis](commons/common-mybatis) | `spring-boot-library-conventions` | 多数据源、MyBatis-Plus 集成、分页、SQL 日志与配置元数据 |
-| `:module-example` | [modules/module-example](modules/module-example) | `java-library-conventions` | 台风数据实体、Mapper 与手写 SQL XML |
+| `:module-example` | [modules/module-example](modules/module-example) | `java-library-conventions` | [台风列表、实测轨迹、预报轨迹和站点影响查询](modules/module-example/README.md#台风查询接口) |
 
 模块间依赖关系：
 
@@ -51,6 +53,7 @@ typhoon-hazard-api/
     └── :module-example (implementation)
 
 :module-example
+    ├── :common-gis (api)
     ├── :common-core (implementation)
     ├── :common-json (implementation)
     ├── :common-mybatis (implementation)
@@ -91,6 +94,9 @@ typhoon-hazard-api/
 
 # 运行测试
 ./gradlew test
+
+# 验证 GIS 组件与地图查询
+./gradlew :common-gis:build :module-example:build
 
 # 启动 API 服务（dev 配置，端口 8080）
 ./gradlew :hazard-api:bootRun
