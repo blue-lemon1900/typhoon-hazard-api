@@ -50,12 +50,12 @@ INSERT INTO typhoon.station (id, station_code, station_name, longitude, latitude
     ('s4', '004', '西侧站', 185, -5);
 
 CREATE TABLE typhoon.typhoon_station_impact (
-    id varchar, typhoon_id varchar, station_id varchar, min_distance_km numeric, hazard_index numeric,
+    id varchar, typhoon_id varchar, station_id varchar, min_distance_km numeric, hazard_index numeric, hazard_index_normalized numeric(7,6),
     hazard_level smallint, max_wind_level smallint
 );
 INSERT INTO typhoon.typhoon_station_impact VALUES
-    ('i1', 'a', 's1', 25, 5.25, 3, 10),
-    ('i2', 'a', 's2', 12, NULL, NULL, NULL),
-    ('i3', 'b', 's1', 10, 9, 4, 7),
-    ('i4', 'b', 's3', 11, 8, 3, 7),
-    ('i5', 'b', 's4', NULL, NULL, NULL, NULL);
+    ('i1', 'a', 's1', 25, 5.25, 0.856231, 3, 10),
+    ('i2', 'a', 's2', 12, NULL, NULL, NULL, NULL),
+    ('i3', 'b', 's1', 10, 9, 1.000000, 4, 7),
+    ('i4', 'b', 's3', 11, 8, 0.000000, 3, 7),
+    ('i5', 'b', 's4', NULL, NULL, NULL, NULL, NULL);

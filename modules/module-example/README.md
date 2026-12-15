@@ -12,7 +12,7 @@
 1. 列表的 `year` 和 `landed` 均可省略。年份取 `list_year`，范围为 1000 到 9999。`landed=true` 表示有登陆记录，`false` 表示无登陆记录。台风列表的 `pageNum` 从 1 开始，`pageSize` 范围为 1 到 1000，默认 50。
 2. 将列表行的 `id` 原样传入 `typhoonId`，将实测点的 `feature.id` 原样传入 `observationId`。两者都是字符串主键，可为 UUID 或雪花 ID。`nmcId` 和 `nmcPointId` 仅用于标识来源数据。
 3. 轨迹接口由原先的 `data[]` 改为 `data.features[]`。点坐标位于 `feature.geometry.coordinates`，顺序为经度、纬度。气压、风速等业务数据位于 `feature.properties`。实测点的 `properties.windRadii` 数组包含风圈等级和东北、东南、西南、西北四象限半径（千米）。无分级风圈记录时返回空数组。绘制预报线时按属性中的 `agency` 和 `baseTime` 分组，每组按 `leadHours` 顺序连线。
-4. 站点地图使用站点主键作为 `feature.id`，属性仅含 `stationCode`、`stationName`、`hazardIndex`、`hazardLevel`、`maxWindLevel` 和 `minDistanceKm`。地图坐标和危险性指数等指标使用 JSON 数字。`bbox` 按西、南、东、北排列，支持跨 180° 经线的范围。详见 [公共 GIS 模块](../../commons/common-gis/README.md)。
+4. 站点地图使用站点主键作为 `feature.id`，属性仅含 `stationCode`、`stationName`、`hazardIndex`、`hazardIndexNormalized`、`hazardLevel`、`maxWindLevel` 和 `minDistanceKm`。地图坐标和危险性指数等指标使用 JSON 数字。`bbox` 按西、南、东、北排列，支持跨 180° 经线的范围。详见 [公共 GIS 模块](../../commons/common-gis/README.md)。
 
 台风列表中的单条示例数据如下。`status` 为 0 表示进行中，1 表示已结束。一次或多次登陆均只占一行。
 

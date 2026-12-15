@@ -77,7 +77,7 @@ class EntityMappingTest {
                     + "closest_intensity closest_pressure_hpa closest_wind_speed_ms closest_move_speed_kmh max_wind_level "
                     + "wind_7_duration_h wind_10_duration_h wind_12_duration_h wind_7_first_at wind_7_last_at "
                     + "wind_10_first_at wind_10_last_at wind_12_first_at wind_12_last_at estimated_max_wind_speed_ms "
-                    + "estimated_max_wind_at estimated_min_pressure_hpa estimated_min_pressure_at hazard_index "
+                    + "estimated_max_wind_at estimated_min_pressure_hpa estimated_min_pressure_at hazard_index hazard_index_normalized "
                     + "hazard_level observation_count wind_radius_point_count calculation_version calculated_at")
         );
     }

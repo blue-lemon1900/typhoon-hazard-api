@@ -30,6 +30,7 @@
         <result column="estimated_min_pressure_hpa" property="estimatedMinPressureHpa" javaType="java.math.BigDecimal"/>
         <result column="estimated_min_pressure_at" property="estimatedMinPressureAt" javaType="java.time.OffsetDateTime"/>
         <result column="hazard_index" property="hazardIndex" javaType="java.math.BigDecimal"/>
+        <result column="hazard_index_normalized" property="hazardIndexNormalized" javaType="java.math.BigDecimal"/>
         <result column="hazard_level" property="hazardLevel" javaType="java.lang.Short"/>
         <result column="observation_count" property="observationCount" javaType="java.lang.Integer"/>
         <result column="wind_radius_point_count" property="windRadiusPointCount" javaType="java.lang.Integer"/>
@@ -43,13 +44,13 @@
         closest_move_speed_kmh, max_wind_level, wind_7_duration_h, wind_10_duration_h, wind_12_duration_h,
         wind_7_first_at, wind_7_last_at, wind_10_first_at, wind_10_last_at, wind_12_first_at,
         wind_12_last_at, estimated_max_wind_speed_ms, estimated_max_wind_at, estimated_min_pressure_hpa, estimated_min_pressure_at,
-        hazard_index, hazard_level, observation_count, wind_radius_point_count, calculation_version,
+        hazard_index, hazard_index_normalized, hazard_level, observation_count, wind_radius_point_count, calculation_version,
         calculated_at
     </sql>
 
     <select id="selectStationImpactMap" resultType="org.lemon.model.example.domain.vo.TyphoonStationMapVo">
         SELECT i.station_id, s.station_code, s.station_name, s.longitude, s.latitude,
-               i.hazard_index, i.hazard_level, i.max_wind_level, i.min_distance_km
+               i.hazard_index, i.hazard_index_normalized, i.hazard_level, i.max_wind_level, i.min_distance_km
         FROM typhoon.typhoon_station_impact i
         JOIN (
             SELECT id, station_code, station_name, latitude,

@@ -416,6 +416,9 @@ create table typhoon.typhoon_station_impact
     estimated_min_pressure_hpa  numeric(7, 2),
     estimated_min_pressure_at   timestamp with time zone,
     hazard_index                numeric(10, 4),
+    hazard_index_normalized     numeric(7, 6)
+        constraint typhoon_station_impact_hazard_index_normalized_check
+            check (hazard_index_normalized between 0 and 1),
     hazard_level                smallint,
     observation_count           integer                                                        not null
         constraint typhoon_station_impact_observation_count_check
@@ -487,6 +490,8 @@ comment on column typhoon.typhoon_station_impact.estimated_min_pressure_hpa is '
 comment on column typhoon.typhoon_station_impact.estimated_min_pressure_at is '站点所在地估算最低气压出现时刻';
 
 comment on column typhoon.typhoon_station_impact.hazard_index is '单场台风对站点的综合危险性指数';
+
+comment on column typhoon.typhoon_station_impact.hazard_index_normalized is '单场台风各站点综合危险性指数的 Min-Max 归一化值，范围 0 至 1，有效指数相同时记 0，缺失时留空';
 
 comment on column typhoon.typhoon_station_impact.hazard_level is '单场台风对站点的综合危险性等级';
 

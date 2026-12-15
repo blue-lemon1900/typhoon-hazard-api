@@ -163,6 +163,11 @@ public class TyphoonStationImpact implements Serializable {
     private BigDecimal hazardIndex;
 
     /**
+     * 单场台风各站点综合危险性指数的 Min-Max 归一化值，范围 0 至 1，缺失时留空
+     */
+    private BigDecimal hazardIndexNormalized;
+
+    /**
      * 单场台风对站点的综合危险性等级
      */
     private Short hazardLevel;

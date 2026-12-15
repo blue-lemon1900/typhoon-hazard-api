@@ -141,6 +141,8 @@ class TyphoonQueryApiTest {
             .andExpect(jsonPath("$.data.features[0].properties.stationCode").value("001"))
             .andExpect(jsonPath("$.data.features[0].properties.hazardIndex").isNumber())
             .andExpect(jsonPath("$.data.features[0].properties.hazardIndex").value(5.25))
+            .andExpect(jsonPath("$.data.features[0].properties.hazardIndexNormalized").isNumber())
+            .andExpect(jsonPath("$.data.features[0].properties.hazardIndexNormalized").value(0.856231))
             .andExpect(jsonPath("$.data.features[0].properties.hazardLevel").value(3))
             .andExpect(jsonPath("$.data.features[0].properties.minDistanceKm").isNumber())
             .andExpect(jsonPath("$.data.features[0].properties.stationId").doesNotHaveJsonPath())
@@ -158,7 +160,10 @@ class TyphoonQueryApiTest {
             .andExpect(jsonPath("$.data.features[1].geometry.coordinates[0]").value(-175))
             .andExpect(jsonPath("$.data.features[1].geometry.coordinates[1]").value(-5))
             .andExpect(jsonPath("$.data.features[1].properties.hazardIndex").hasJsonPath())
-            .andExpect(jsonPath("$.data.features[1].properties.hazardIndex").value(nullValue()));
+            .andExpect(jsonPath("$.data.features[1].properties.hazardIndex").value(nullValue()))
+            .andExpect(jsonPath("$.data.features[0].properties.hazardIndexNormalized").value(0.0))
+            .andExpect(jsonPath("$.data.features[1].properties.hazardIndexNormalized").hasJsonPath())
+            .andExpect(jsonPath("$.data.features[1].properties.hazardIndexNormalized").value(nullValue()));
         mvc.perform(get(url).param("bbox", "-176,-6,-174,-4"))
             .andExpect(jsonPath("$.data.features[*].id", contains("s4")));
         mvc.perform(get(url).param("bbox", "-180,40,180,60"))

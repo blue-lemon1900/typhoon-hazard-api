@@ -28,6 +28,9 @@ public class TyphoonStationMapVo {
     /** 综合危险性指数 */
     private Double hazardIndex;
 
+    /** 综合危险性指数归一化值，范围 0 至 1，缺失时留空 */
+    private Double hazardIndexNormalized;
+
     /** 综合危险性等级 */
     private Short hazardLevel;
 
