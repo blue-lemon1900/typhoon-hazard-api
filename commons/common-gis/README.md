@@ -1,6 +1,8 @@
 # 公共 GIS 模块
 
-`:common-gis` 通过 GeoTools 35.2 的 `gt-geojson-core` 编码 [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946) 点要素集合。GeoTools 和 JTS 在模块内部使用，业务层只依赖 `GeoJsonFeatureCollection<T>` 和 `BoundingBox`。
+`:common-gis` 通过 GeoTools 35.2 编码 [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946) 点要素集合，并读取 GeoTIFF 栅格生成透明 PNG。GeoTools 和 JTS 在模块内部使用，业务层主要依赖 `GeoJsonFeatureCollection<T>`、`BoundingBox` 和 `HazardRasterRenderer`。
+
+模块同时包含 GeoTIFF、Coverage、Referencing 和 Rendering 依赖。`HazardRasterRenderer` 可以将 Python 输出的单波段 GeoTIFF 按危险等级颜色分级转换为透明 PNG，PNG 的地理范围由接口返回的栅格元数据提供。
 
 ## 业务模块接入
 

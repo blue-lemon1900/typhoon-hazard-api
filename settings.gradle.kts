@@ -12,6 +12,10 @@ dependencyResolutionManagement {
             filter {
                 includeGroupAndSubgroups("org.geotools")
                 includeGroup("it.geosolutions.jgridshift")
+                includeGroupAndSubgroups("it.geosolutions.imageio-ext")
+                includeGroupAndSubgroups("org.eclipse.imagen")
+                includeGroup("org.apache.xml")
+                includeGroup("org.huldra.math")
             }
         }
     }

@@ -52,6 +52,10 @@ postgresql = { module = "org.postgresql:postgresql" }
 
 # 地理空间数据
 geotools-geojson-core = { module = "org.geotools:gt-geojson-core", version.ref = "geotools" }
+geotools-geotiff = { module = "org.geotools:gt-geotiff", version.ref = "geotools" }
+geotools-coverage = { module = "org.geotools:gt-coverage", version.ref = "geotools" }
+geotools-render = { module = "org.geotools:gt-render", version.ref = "geotools" }
+geotools-referencing = { module = "org.geotools:gt-referencing", version.ref = "geotools" }
 jackson-databind = { module = "tools.jackson.core:jackson-databind" }
 
 # 测试，JUnit 版本由 JUnit BOM 管理，Spring Boot 测试启动器由 Spring Boot BOM 管理

@@ -10,5 +10,9 @@ dependencies {
         exclude(group = "tools.jackson.core", module = "jackson-core")
         exclude(group = "tools.jackson.core", module = "jackson-databind")
     }
+    implementation(libs.geotools.geotiff)
+    implementation(libs.geotools.coverage)
+    implementation(libs.geotools.render)
+    implementation(libs.geotools.referencing)
     implementation(libs.jackson.databind)
 }

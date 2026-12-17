@@ -6,7 +6,8 @@ build/
 .kotlin
 
 # 本地接口对接文档
-/docs/
+/docs/*
+!/docs/hazard-map-api.md
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
@@ -56,3 +57,4 @@ AGENTS.md
 ### AI Agent Skills ###
 # 保留 skills-lock.json 用于版本锁定
 # 保留 .agents/skills/ 供团队使用
+/hazard-map-output/
